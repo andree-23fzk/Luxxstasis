@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxxstasis</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="./img/web2.0%20(1).png?v=10" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" type="image/png" href="./img/web2.0%20(1).png?v=10" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./img/web2.0%20(1).png?v=10" />
+  <meta name="theme-color" content="#070d12" />
+  <meta id="dynamicOgImage" property="og:image" content="./img/web2.0%20(1).png?v=10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand-logo-container" aria-label="Luxxstasis Inicio">
+      <img src="./img/web2.0 (1).png" alt="Luxxstasis" class="header-logo-img" />
+      <span class="header-brand-text">Luxxstasis</span>
+    </a>
+
+    <nav class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-category="todos">Todos</button>
+      <button class="tab-btn" data-category="arabe">Árabe</button>
+      <button class="tab-btn" data-category="disenador">Diseñador</button>
+      <button class="tab-btn" data-category="nicho">Nicho</button>
+    </nav>
+
+    <div class="topbar-right">
+      <input type="search" id="searchInput" class="search-input" placeholder="Buscar perfume, casa o nota..." />
+      <button id="openCartBtn" class="cart-btn">Bolsa <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="select-filters">
+      <select id="brandSelect" class="filter-select">
+        <option value="todas">Todas las marcas</option>
+        <option value="Rasasi">Rasasi</option>
+        <option value="Armaf">Armaf</option>
+        <option value="Afnan">Afnan</option>
+        <option value="Lattafa Perfumes">Lattafa Perfumes</option>
+        <option value="Khadlaj Perfumes">Khadlaj Perfumes</option>
+        <option value="Al Haramain">Al Haramain</option>
+        <option value="French Avenue">French Avenue</option>
+        <option value="Vulcan">Vulcan</option>
+        <option value="Giorgio Armani">Giorgio Armani</option>
+        <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+        <option value="Christian Dior">Christian Dior</option>
+        <option value="Chanel">Chanel</option>
+        <option value="Valentino">Valentino</option>
+        <option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+        <option value="Rabanne">Rabanne</option>
+        <option value="Versace">Versace</option>
+        <option value="Jo Milano Paris">Jo Milano Paris</option>
+        <option value="Parfums de Marly">Parfums de Marly</option>
+        <option value="Xerjoff">Xerjoff</option>
+        <option value="Creed">Creed</option>
+        <option value="Maison Francis Kurkdjian">Maison Francis Kurkdjian</option>
+        <option value="Nishane">Nishane</option>
+      </select>
+
+      <select id="genderSelect" class="filter-select">
+        <option value="todos">Todo público</option>
+        <option value="hombre">Hombre</option>
+        <option value="mujer">Mujer</option>
+        <option value="unisex">Unisex</option>
+      </select>
+
+      <select id="occasionSelect" class="filter-select">
+        <option value="todas">Toda ocasión</option>
+        <option value="diario">Diario / Oficina</option>
+        <option value="noche">Noche / Fiesta</option>
+        <option value="citas">Citas / Especial</option>
+        <option value="verano">Clima Cálido / Verano</option>
+      </select>
+
+      <select id="sortSelect" class="filter-select">
+        <option value="default">Ordenar por</option>
+        <option value="name-asc">Nombre: A–Z</option>
+        <option value="brand-asc">Marca: A–Z</option>
+      </select>
+
+      <button id="resetFiltersBtn" class="reset-btn">Limpiar</button>
+    </div>
+  </section>
+
+  <main id="sectionsContainer" class="sections-container"></main>
+
+  <div id="emptyState" class="empty-state hidden">
+    <p>No se encontraron fragancias con esos filtros.</p>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <aside id="cartDrawer" class="cart-drawer hidden">
+    <div class="cart-header">
+      <h3>Tu Bolsa</h3>
+      <button id="closeCartBtn" class="modal-close" aria-label="Cerrar bolsa">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <button id="checkoutBtn" class="btn-add checkout-btn">Confirmar Selección</button>
+    </div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
